@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Absolute Escapes Meta Ads · December</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Source+Sans+3:wght@400;600&display=swap">
@@ -78,6 +83,8 @@ tr.sub td{font-weight:600;color:var(--slate)}
 .chip.off{background:var(--mist);color:var(--muted)}
 .dash{color:var(--muted)}
 </style>
+</head>
+<body style="margin:0">
 <header class="band">
   <div class="band-in">
     <div>
@@ -204,3 +211,6 @@ document.getElementById("camp").innerHTML=rows;
 
 document.getElementById("ads").innerHTML=ads.map(a=>`<tr><td class="cname">${a[0]}<small>${a[1]}</small></td><td>${gbp(a[2])}</td><td>${fmt(a[3])}</td><td>${fmt(a[4])}</td><td>${pct(a[4]/a[3])}</td><td><b>${a[5]}</b></td><td>${gbp(a[2]/a[5])}</td></tr>`).join("");
 </script>
+
+</body>
+</html>
