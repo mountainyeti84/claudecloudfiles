@@ -134,7 +134,7 @@ tr.sub td{font-weight:600;color:var(--slate)}
 
 <script>
 const D=__DATA__;
-const fmt=n=>Math.round(n).toLocaleString("en-GB"), gbp=(n,d=2)=>"£"+(n+1e-9).toFixed(d), pct=n=>(n*100).toFixed(1)+"%";
+const fmt=n=>Math.round(n).toLocaleString("en-GB"), gbp=(n,d=2)=>"£"+(n+1e-9).toLocaleString("en-GB",{minimumFractionDigits:d,maximumFractionDigits:d}), pct=n=>(n*100).toFixed(1)+"%";
 const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const sum=(a,f)=>a.reduce((t,x)=>t+(f(x)||0),0);
 const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
