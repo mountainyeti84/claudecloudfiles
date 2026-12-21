@@ -47,7 +47,7 @@ Schema (see `data/2026-12.json`):
 - `campaigns`: every campaign with spend in the period, from C.
   - `group`: "signup" for the UK WHW guide campaigns (registration-focused), "traffic" for the READY US … traffic campaigns. A new campaign: decide from its name/objective, give it a short `label` and a `color` (signup colours in order: teal, blue, gold, then slate).
   - `status`: effective_status (ACTIVE/PAUSED…). `note`: start date, daily budget and any budget change ("£35/day since 15 Dec"), and "goal: leads" if it optimises for leads.
-  - numbers: spend, impressions, clicks, link_clicks, registrations, leads; traffic campaigns also `lpv`.
+  - numbers: spend, impressions, clicks, link_clicks, registrations, leads; traffic campaigns also `lpv`. A traffic campaign can record the odd registration: put it on the campaign (the page shows it separately and keeps WHW cost per registration on sign-up campaigns only), but leave it out of `daily` and `ads`, which cover sign-up campaigns only.
 - `daily`: one row per date start..end: `date`, `ctr` (account CTR all % from B), `spend` = sum of the sign-up campaigns' spend that day (D), `regs` = {label: registrations} for sign-up campaigns with >0 that day (D).
 - `ads`: from E, ads with ≥1 registration (`campaign` = the campaign's label, optionally " · second copy" etc.; `paused` true unless ACTIVE). The page shows the ones with 3+.
 - `markers`: dashed lines on the chart for real events from F or campaign starts (launch of a campaign, budget moved). Keep it to 1–3. `shade: true` on at most one.

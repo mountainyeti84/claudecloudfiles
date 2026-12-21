@@ -1,23 +1,23 @@
 {
  "period": {
   "start": "2026-12-01",
-  "end": "2026-12-19"
+  "end": "2026-12-20"
  },
- "pulled": "2026-12-20",
+ "pulled": "2026-12-21",
  "subtitle": "WHW guide sign-ups and US traffic",
  "group_labels": {
   "signup": "UK · WHW guide (sign-ups)",
   "traffic": "US · traffic (landing page views)"
  },
  "account": {
-  "spend": 1065.86,
-  "impressions": 159095,
-  "reach": 84691,
-  "frequency": 1.88,
-  "clicks": 13833,
-  "link_clicks": 7203,
-  "registrations": 343,
-  "leads": 14
+  "spend": 1136.29,
+  "impressions": 171175,
+  "reach": 89813,
+  "frequency": 1.91,
+  "clicks": 14879,
+  "link_clicks": 7794,
+  "registrations": 398,
+  "leads": 16
  },
  "campaigns": [
   {
@@ -28,12 +28,12 @@
    "group": "signup",
    "status": "ACTIVE",
    "color": "teal",
-   "spend": 401.02,
-   "impressions": 59383,
-   "clicks": 4572,
-   "link_clicks": 1263,
-   "registrations": 132,
-   "leads": 7
+   "spend": 412.98,
+   "impressions": 60761,
+   "clicks": 4690,
+   "link_clicks": 1304,
+   "registrations": 137,
+   "leads": 9
   },
   {
    "name": "WHW Guide Lead Winners V1",
@@ -43,11 +43,11 @@
    "group": "signup",
    "status": "ACTIVE",
    "color": "blue",
-   "spend": 368.66,
-   "impressions": 70018,
-   "clicks": 4708,
-   "link_clicks": 1423,
-   "registrations": 210,
+   "spend": 407.63,
+   "impressions": 78643,
+   "clicks": 5282,
+   "link_clicks": 1619,
+   "registrations": 259,
    "leads": 7
   },
   {
@@ -71,12 +71,12 @@
    "full": "READY US Escape to the Highlands Traffic V1 Oct 26",
    "group": "traffic",
    "status": "ACTIVE",
-   "spend": 72.03,
-   "impressions": 8559,
-   "clicks": 1196,
-   "link_clicks": 1148,
-   "lpv": 943,
-   "registrations": 0
+   "spend": 76.76,
+   "impressions": 9116,
+   "clicks": 1298,
+   "link_clicks": 1247,
+   "lpv": 1026,
+   "registrations": 1
   },
   {
    "name": "US NC500",
@@ -84,11 +84,11 @@
    "full": "READY US NC500 Traffic V1 Oct 26",
    "group": "traffic",
    "status": "ACTIVE",
-   "spend": 72.57,
-   "impressions": 6867,
-   "clicks": 1184,
-   "link_clicks": 1198,
-   "lpv": 977,
+   "spend": 77.04,
+   "impressions": 7287,
+   "clicks": 1269,
+   "link_clicks": 1280,
+   "lpv": 1045,
    "registrations": 0
   },
   {
@@ -97,11 +97,11 @@
    "full": "READY US West Coast of Ireland Traffic V1 Oct 26",
    "group": "traffic",
    "status": "ACTIVE",
-   "spend": 75.3,
-   "impressions": 7496,
-   "clicks": 1395,
-   "link_clicks": 1476,
-   "lpv": 941,
+   "spend": 80.41,
+   "impressions": 8055,
+   "clicks": 1514,
+   "link_clicks": 1605,
+   "lpv": 1017,
    "registrations": 0
   },
   {
@@ -110,11 +110,11 @@
    "full": "READY US SO Escape to the Edge Traffic V1 Oct 26",
    "group": "traffic",
    "status": "ACTIVE",
-   "spend": 71.57,
-   "impressions": 6103,
-   "clicks": 716,
-   "link_clicks": 677,
-   "lpv": 544,
+   "spend": 76.76,
+   "impressions": 6644,
+   "clicks": 764,
+   "link_clicks": 721,
+   "lpv": 578,
    "registrations": 0
   }
  ],
@@ -293,27 +293,36 @@
     "V3 Fix": 0,
     "Winners V1": 20
    },
-   "spend": 35.63,
-   "ctr": 7.08
+   "spend": 36.7,
+   "ctr": 7.09
+  },
+  {
+   "date": "2026-12-20",
+   "regs": {
+    "V3 Fix": 5,
+    "Winners V1": 49
+   },
+   "spend": 49.86,
+   "ctr": 8.68
   }
  ],
  "ads": [
   {
    "name": "WHW VID 1 – Winner",
    "campaign": "Winners V1",
-   "spend": 205.28,
-   "impressions": 38024,
-   "clicks": 1756,
-   "registrations": 118,
+   "spend": 230.62,
+   "impressions": 43309,
+   "clicks": 2037,
+   "registrations": 160,
    "paused": false
   },
   {
    "name": "WHW IMG 9 – Winner",
    "campaign": "Winners V1",
-   "spend": 135.87,
-   "impressions": 27680,
-   "clicks": 2554,
-   "registrations": 77,
+   "spend": 146.36,
+   "impressions": 30245,
+   "clicks": 2781,
+   "registrations": 83,
    "paused": false
   },
   {
@@ -328,45 +337,54 @@
   {
    "name": "WHW VID 1 – Copy 1 Prev Winner",
    "campaign": "V3 Fix",
-   "spend": 77.69,
-   "impressions": 10579,
-   "clicks": 833,
-   "registrations": 29,
+   "spend": 80.18,
+   "impressions": 10955,
+   "clicks": 863,
+   "registrations": 31,
    "paused": false
   },
   {
    "name": "WHW IMG 7 – Copy 1 New",
    "campaign": "V3 Fix",
-   "spend": 80.21,
-   "impressions": 11313,
-   "clicks": 882,
+   "spend": 82.8,
+   "impressions": 11620,
+   "clicks": 912,
    "registrations": 22,
    "paused": false
   },
   {
    "name": "WHW IMG 1 – Copy 1 Prev Winner",
    "campaign": "V3 Fix",
-   "spend": 28.91,
-   "impressions": 5003,
-   "clicks": 347,
+   "spend": 28.96,
+   "impressions": 5007,
+   "clicks": 348,
    "registrations": 11,
-   "paused": false
-  },
-  {
-   "name": "WHW IMG 4 – Copy 1 Prev Winner",
-   "campaign": "V3 Fix",
-   "spend": 30.67,
-   "impressions": 2866,
-   "clicks": 277,
-   "registrations": 9,
    "paused": false
   },
   {
    "name": "WHW IMG 3 – Copy 1 Prev Winner",
    "campaign": "V3 Fix",
-   "spend": 24.65,
-   "impressions": 3881,
-   "clicks": 244,
+   "spend": 31.4,
+   "impressions": 4568,
+   "clicks": 301,
+   "registrations": 10,
+   "paused": false
+  },
+  {
+   "name": "WHW IMG 4 – Copy 1 Prev Winner",
+   "campaign": "V3 Fix",
+   "spend": 30.74,
+   "impressions": 2869,
+   "clicks": 277,
+   "registrations": 9,
+   "paused": false
+  },
+  {
+   "name": "WHW IMG 3 – Winner",
+   "campaign": "Winners V1",
+   "spend": 10.53,
+   "impressions": 1911,
+   "clicks": 173,
    "registrations": 7,
    "paused": false
   },
@@ -380,20 +398,11 @@
    "paused": true
   },
   {
-   "name": "WHW IMG 3 – Winner",
-   "campaign": "Winners V1",
-   "spend": 7.66,
-   "impressions": 1235,
-   "clicks": 113,
-   "registrations": 6,
-   "paused": false
-  },
-  {
    "name": "WHW IMG 7 – Winner",
    "campaign": "Winners V1",
-   "spend": 5.31,
-   "impressions": 775,
-   "clicks": 67,
+   "spend": 5.62,
+   "impressions": 879,
+   "clicks": 73,
    "registrations": 5,
    "paused": false
   },
@@ -445,8 +454,8 @@
   {
    "name": "WHW IMG 8 – Copy 1 New fix",
    "campaign": "V3 Fix",
-   "spend": 2.01,
-   "impressions": 99,
+   "spend": 2.02,
+   "impressions": 100,
    "clicks": 9,
    "registrations": 1,
    "paused": false
@@ -482,27 +491,27 @@
  "notes": [
   {
    "title": "The Winners campaign is carrying the account",
-   "body": "Since we launched it on Mon 7 Dec, Winners V1 has brought in 210 registrations at £1.76 each. That's well ahead of V3 Fix for the whole month (132 at £3.04). Two ads are doing most of the work: the WHW video has 118 sign-ups at £1.74, and IMG 9 has 77 at £1.76. The video had 10 sign-ups by 10 Dec, so it has really come into its own.",
+   "body": "Since we launched it on Mon 7 Dec, Winners V1 has brought in 259 registrations at £1.57 each. That's well ahead of V3 Fix for the whole month (137 at £3.01). Two ads are doing most of the work: the WHW video has 160 sign-ups at £1.44, and IMG 9 has 83 at £1.76. The video had 10 sign-ups by 10 Dec, so it has really come into its own.",
    "wide": false
   },
   {
    "title": "Twice the sign-ups for less",
-   "body": "Over 1–6 Dec we averaged about 11 registrations a day at £2.37 each. Since Winners went live it's been about 21 a day at £2.23. So we're getting roughly double the volume and paying a little less for each one.",
+   "body": "Over 1–6 Dec we averaged about 11 registrations a day at £2.37 each. Since Winners went live it's been about 24 a day at £2.02. So we're getting more than double the volume and paying less for each one.",
    "wide": false
   },
   {
-   "title": "What we changed this week",
+   "title": "Recent changes",
    "body": "On Tue 15 Dec I moved budget across. Winners V1 went from £25 to £35 a day, and V3 Fix came down from £25 to £15. On Wed 16 Dec Scott switched off the original IMG 8 ad in V3 Fix. It was that campaign's best ad early on (37 sign-ups by 10 Dec), but it brought in just 2 in the six days after that, at £7.62 each. Nothing else has been changed since.",
    "wide": false
   },
   {
-   "title": "Winners is holding up after the budget increase",
-   "body": "After a quiet Wed 16 Dec (7 sign-ups at £4.95), Winners has had three strong days: 21 on Thu 17 Dec at £1.60, 27 on Fri 18 Dec at £1.37 (its biggest day yet), and 20 on Sat 19 Dec at £1.44. Since the budget went up on Tue 15 Dec it has 91 sign-ups at £1.87, which is under the £2 I wanted to see, so there's no need to ease it back for now. V3 Fix is the one to look at: 19 sign-ups at £4.18 since its budget came down, and on Sat 19 Dec it spent only £6.77 of its £15 and brought in none. It's still set to optimise for leads rather than registrations.",
+   "title": "A record Sunday for Winners",
+   "body": "Sun 20 Dec was Winners' best day by a distance: 49 sign-ups at £0.77 each, and 42 of them came from the video. That follows 21 on Thu 17 Dec, 27 on Fri 18 Dec and 20 on Sat 19 Dec. Since the budget went up on Tue 15 Dec it has 140 sign-ups at £1.50, comfortably under the £2 I wanted to see, so there's no need to ease it back. V3 Fix is still the one to look at: 24 sign-ups at £3.81 since its budget came down. It spent only £6.77 on Sat 19 Dec with none to show, then picked up a little on Sunday (5 at £2.39). It's still set to optimise for leads rather than registrations.",
    "wide": false
   },
   {
    "title": "Guide sign-ups vs enquiries",
-   "body": "The 343 registrations are WHW guide downloads. Every one of them goes into our nurture sequences, so this is building the pipeline for bookings further down the line. Enquiries are a separate number. Meta recorded 14 website leads over 1–19 Dec (7 from V3 Fix, 7 from Winners). If that lead event is the enquiry form, that's our enquiry count. I want to check it against what actually landed in the CRM before we lean on it, though.",
+   "body": "The 398 registrations are almost all WHW guide downloads (397). The other one came through the US Escape to the Highlands traffic campaign, the first from that side. Every guide sign-up goes into our nurture sequences, so this is building the pipeline for bookings further down the line. Enquiries are a separate number. Meta recorded 16 website leads over 1–20 Dec (9 from V3 Fix, 7 from Winners). If that lead event is the enquiry form, that's our enquiry count. I want to check it against what actually landed in the CRM before we lean on it, though.",
    "wide": true
   }
  ],

@@ -147,7 +147,7 @@ const S=D.campaigns.filter(c=>c.group=="signup"), T=D.campaigns.filter(c=>c.grou
 const st=dt(D.period.start), en=dt(D.period.end), nDays=Math.round((en-st)/864e5)+1;
 const lastOfMonth=new Date(Date.UTC(st.getUTCFullYear(),st.getUTCMonth()+1,0)).getUTCDate();
 const month=MON[st.getUTCMonth()], full=en.getUTCDate()==lastOfMonth;
-const sS=sum(S,c=>c.spend), sT=sum(T,c=>c.spend), regs=A.registrations, lcS=sum(S,c=>c.link_clicks), lpv=sum(T,c=>c.lpv);
+const sS=sum(S,c=>c.spend), sT=sum(T,c=>c.spend), regs=A.registrations, regsS=sum(S,c=>c.registrations), regsT=regs-regsS, lcS=sum(S,c=>c.link_clicks), lpv=sum(T,c=>c.lpv);
 const live=D.campaigns.filter(c=>c.status=="ACTIVE").length;
 const col=c=>`var(--${c.color||"slate"})`;
 
@@ -159,10 +159,10 @@ document.getElementById("pills").innerHTML=`<span class="pill live"><b>${live}</
 const kpi=(l,v,s,h)=>`<div class="kpi${h?" hero":""}"><span class="lab">${l}</span><span class="val">${v}</span><span class="sub">${s}</span></div>`;
 document.getElementById("kpis").innerHTML=
  kpi("Spend",gbp(A.spend),`${gbp(sS)} WHW guide · ${gbp(sT)} US traffic`)+
- kpi("Registrations",fmt(regs),"completed, all from the WHW guide ads",1)+
- kpi("Cost per registration",regs?gbp(sS/regs):"–","WHW spend ÷ registrations")+
+ kpi("Registrations",fmt(regs),regsT?`completed · ${fmt(regsS)} from the WHW guide ads, ${fmt(regsT)} from US traffic`:"completed, all from the WHW guide ads",1)+
+ kpi("Cost per registration",regsS?gbp(sS/regsS):"–",regsT?"WHW spend ÷ WHW registrations":"WHW spend ÷ registrations")+
  kpi("CTR (all)",pct(A.clicks/A.impressions),`${fmt(A.clicks)} clicks (all) · link CTR ${pct(A.link_clicks/A.impressions)}`)+
- kpi("Click → registration",lcS?pct(regs/lcS):"–",`of ${fmt(lcS)} WHW link clicks`)+
+ kpi("Click → registration",lcS?pct(regsS/lcS):"–",`of ${fmt(lcS)} WHW link clicks`)+
  kpi("Reach",fmt(A.reach),`${fmt(A.impressions)} impr. · freq ${A.frequency.toFixed(2)} · CPM ${gbp(A.spend/A.impressions*1000)}`);
 
 document.getElementById("legend").innerHTML=S.map(c=>`<span><i style="background:${col(c)}"></i>${esc(c.label)}</span>`).join("")+`<span><i style="background:var(--slate)"></i>Cost / registration</span>`;
@@ -200,7 +200,7 @@ document.getElementById("daily").setAttribute("aria-label",`Daily completed regi
 
 const maxG=Math.max(1,...S.map(c=>c.registrations));
 document.getElementById("split").innerHTML=[...S].sort((a,b)=>b.registrations-a.registrations).map(c=>`<div class="sp-row"><span class="sp-name">${esc(c.name)}</span><span class="sp-num"><b>${fmt(c.registrations)}</b> · ${regs?pct(c.registrations/regs):"–"} · ${gbp(c.spend)} spend</span><div class="bar"><div style="width:${(c.registrations/maxG*100).toFixed(1)}%;background:${col(c)}"></div></div></div>`).join("")
- +(T.length?`<p class="sub" style="margin:4px 0 0">The ${words[T.length]||T.length} US traffic campaign${T.length>1?"s are":" is"} optimised for landing page views and record${T.length>1?"":"s"} no registrations.</p>`:"");
+ +(T.length?`<p class="sub" style="margin:4px 0 0">The ${words[T.length]||T.length} US traffic campaign${T.length>1?"s are":" is"} optimised for landing page views and record${T.length>1?"":"s"} ${regsT?`${words[regsT]||regsT} registration${regsT>1?"s":""} between them (${T.filter(c=>c.registrations).map(c=>esc(c.label)+" "+c.registrations).join(", ")})`:"no registrations"}.</p>`:"");
 
 document.getElementById("campsub").textContent="WHW guide campaigns sorted by cost per registration";
 const cpr=c=>c.registrations?c.spend/c.registrations:Infinity;
@@ -210,9 +210,9 @@ let rows=`<tr class="grp"><td colspan="10">${esc(D.group_labels.signup)}</td></t
 rows+=[...liveS,...restS].map(c=>{const i=liveS.indexOf(c);const chip=c.status!="ACTIVE"?' <span class="chip off">Paused</span>':(liveS.length>1&&i==0?' <span class="chip best">Best value</span>':(liveS.length>1&&i==liveS.length-1?' <span class="chip watch">Highest cost</span>':""));
   const cp=cpr(c);return row(c,chip,`<td><b>${fmt(c.registrations)}</b></td><td>${c.link_clicks?pct(c.registrations/c.link_clicks):"–"}</td><td>${isFinite(cp)?`<span class="cpl"><span class="mini"><div style="width:${(cp/maxC*100).toFixed(0)}%"></div></span>${gbp(cp)}</span>`:'<span class="dash">–</span>'}</td>`)}).join("");
 const iS=sum(S,c=>c.impressions), cS=sum(S,c=>c.clicks);
-rows+=`<tr class="sub"><td>WHW guide total</td><td>${gbp(sS)}</td><td>${fmt(iS)}</td><td>${gbp(sS/iS*1000)}</td><td>${fmt(cS)}</td><td>${pct(cS/iS)}</td><td>${fmt(lcS)}</td><td>${fmt(regs)}</td><td>${lcS?pct(regs/lcS):"–"}</td><td>${regs?gbp(sS/regs):"–"}</td></tr>`;
+rows+=`<tr class="sub"><td>WHW guide total</td><td>${gbp(sS)}</td><td>${fmt(iS)}</td><td>${gbp(sS/iS*1000)}</td><td>${fmt(cS)}</td><td>${pct(cS/iS)}</td><td>${fmt(lcS)}</td><td>${fmt(regsS)}</td><td>${lcS?pct(regsS/lcS):"–"}</td><td>${regsS?gbp(sS/regsS):"–"}</td></tr>`;
 if(T.length){rows+=`<tr class="grp"><td colspan="10">${esc(D.group_labels.traffic)}</td></tr>`;
- rows+=T.map(c=>row(c,c.status!="ACTIVE"?' <span class="chip off">Paused</span>':"",`<td class="dash">–</td><td class="dash">–</td><td class="dash">–</td>`)).join("");}
+ rows+=T.map(c=>row(c,c.status!="ACTIVE"?' <span class="chip off">Paused</span>':"",(c.registrations?`<td>${fmt(c.registrations)}</td><td>${c.link_clicks?pct(c.registrations/c.link_clicks):"–"}</td><td class="dash">–</td>`:`<td class="dash">–</td><td class="dash">–</td><td class="dash">–</td>`))).join("");}
 rows+=`<tr class="tot"><td>Account total</td><td>${gbp(A.spend)}</td><td>${fmt(A.impressions)}</td><td>${gbp(A.spend/A.impressions*1000)}</td><td>${fmt(A.clicks)}</td><td>${pct(A.clicks/A.impressions)}</td><td>${fmt(A.link_clicks)}</td><td>${fmt(regs)}</td><td>${pct(regs/A.link_clicks)}</td><td>${regs?gbp(A.spend/regs):"–"}</td></tr>`;
 document.getElementById("camp").innerHTML=rows;
 
@@ -223,7 +223,7 @@ document.getElementById("ads").innerHTML=ads.map(a=>`<tr><td class="cname">${esc
 document.getElementById("notes").innerHTML=D.notes.map(n=>`<div class="note"${n.wide?' style="grid-column:1/-1"':""}><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p></div>`).join("");
 
 const pd=x=>{const d=dt(x);return `${d.getUTCDate()} ${MON[d.getUTCMonth()].slice(0,3)} ${d.getUTCFullYear()}`};
-document.getElementById("foot").textContent=`Source: Meta Ads Manager, ad account Absolute Escapes, pulled ${pd(D.pulled)} for ${dt(D.period.start).getUTCDate()}–${dt(D.period.end).getUTCDate()} ${MON[en.getUTCMonth()].slice(0,3)} (the last complete day), default attribution. Spend in GBP. Registrations are completed-registration events from the website pixel. Website leads are the pixel’s separate Lead event. Cost per registration uses spend on the WHW guide campaigns only (${gbp(sS)}); counting all spend it is ${regs?gbp(A.spend/regs):"–"}.`
+document.getElementById("foot").textContent=`Source: Meta Ads Manager, ad account Absolute Escapes, pulled ${pd(D.pulled)} for ${dt(D.period.start).getUTCDate()}–${dt(D.period.end).getUTCDate()} ${MON[en.getUTCMonth()].slice(0,3)} (the last complete day), default attribution. Spend in GBP. Registrations are completed-registration events from the website pixel. Website leads are the pixel’s separate Lead event. Cost per registration uses spend and registrations on the WHW guide campaigns only (${gbp(sS)}${regsT?`, ${fmt(regsS)} registrations`:""}); counting all spend it is ${regs?gbp(A.spend/regs):"–"}.`
  +(T.length?` The US traffic campaigns are optimised for landing page views (${fmt(lpv)} at ${(sT/lpv*100).toFixed(1)}p) and are not expected to drive registrations.`:"")
  +` CTR (all) counts every click on an ad, including image expands and profile clicks; link clicks are a subset.`+(D.footer_extra?" "+D.footer_extra:"");
 </script>

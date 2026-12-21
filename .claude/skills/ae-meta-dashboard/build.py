@@ -49,8 +49,9 @@ for x in d["daily"]:
     for k in x["regs"]:
         if k not in labels:
             errs.append(f"daily {x['date']}: regs key '{k}' is not a sign-up campaign label")
-if sum(sum(x["regs"].values()) for x in d["daily"]) != A["registrations"]:
-    errs.append(f"daily registrations {sum(sum(x['regs'].values()) for x in d['daily'])} != account {A['registrations']}")
+# daily regs cover the sign-up campaigns only (traffic campaigns can record the odd registration)
+if sum(sum(x["regs"].values()) for x in d["daily"]) != sum(c["registrations"] for c in S):
+    errs.append(f"daily registrations {sum(sum(x['regs'].values()) for x in d['daily'])} != sign-up campaigns {sum(c['registrations'] for c in S)}")
 close(sum(x["spend"] for x in d["daily"]), sum(c["spend"] for c in S), 0.15, "daily WHW spend vs sign-up campaign spend")
 for c in S:
     dr = sum(x["regs"].get(c["label"], 0) for x in d["daily"])
@@ -86,5 +87,5 @@ doc = ('<!doctype html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n'
 os.makedirs(out, exist_ok=True)
 open(os.path.join(out, "dashboard.html"), "w").write(frag)
 open(os.path.join(out, "index.html"), "w").write(doc)
-regs = A["registrations"]; sS = sum(c["spend"] for c in S)
-print(f"ok: {d['period']['start']}..{d['period']['end']} · spend £{A['spend']:.2f} · {regs} registrations · £{sS/regs:.2f} per reg (WHW)" if regs else "ok")
+regs = A["registrations"]; sS = sum(c["spend"] for c in S); rS = sum(c["registrations"] for c in S)
+print(f"ok: {d['period']['start']}..{d['period']['end']} · spend £{A['spend']:.2f} · {regs} registrations · £{sS/rS:.2f} per reg (WHW)" if rS else "ok")
