@@ -181,7 +181,7 @@ document.getElementById("daily").setAttribute("aria-label",`Daily completed regi
   const r2step=r2>8?2:1;for(let v=r2step;v<=r2;v+=r2step)s+=`<text x="${W-m.r+8}" y="${y2(v)+4}" font-size="12" fill="var(--muted)">£${v}</text>`;
   (D.markers||[]).forEach((mk,k)=>{const bi=days.findIndex(d=>d.date==mk.date);if(bi<0)return;const bx=m.l+bi*bw;
     if(mk.shade)s+=`<rect x="${bx}" y="${m.t}" width="${W-m.r-bx}" height="${ih}" fill="var(--mist)"/>`;
-    const right=bi<n*0.3;
+    const right=bx-m.l<String(mk.label).length*7+8;
     s+=`<line x1="${bx}" x2="${bx}" y1="${m.t-16}" y2="${m.t+ih}" stroke="var(--muted)" stroke-dasharray="3 3"/><text x="${right?bx+6:bx-6}" y="${m.t-6}" text-anchor="${right?"start":"end"}" font-size="12" font-weight="600" fill="var(--muted)">${esc(mk.label)}</text>`;});
   let pts=[],labs=[];
   days.forEach((d,i)=>{const x=m.l+i*bw+bw*0.18,w=bw*0.64,cx=m.l+i*bw+bw/2,tot=tots[i],cp=cps[i];const [wd,dn]=lab(d.date);
