@@ -9,7 +9,7 @@ The page is built from one JSON data file by `build.py` + `template.html` in thi
 Your job each run: pull fresh numbers from Meta, write the data file, rewrite the notes, build, check, publish.
 
 **Where it lives**
-- Artifact: https://claude.ai/artifact/RP8cipGYZeWQiwahp9bGbu (publish the *fragment* `dashboard.html` to this `url`)
+- Artifact: https://claude.ai/artifact/RP8cipGYZeWQiwahp9bGbu (slug `c572625d-0001-4ac5-bbe7-a8b2eb6c8fb4`; update it with the full `index.html`)
 - Netlify: https://absolute-escapes-dec-2026-ads.netlify.app (site id in `deploy_netlify.sh`; the token is a network secret the proxy adds for api.netlify.com, never put a token anywhere)
 - Meta ad account `17405747` ("Absolute Escapes", GBP)
 
@@ -20,14 +20,14 @@ Use UK time. `end` = yesterday. `start` = the 1st of `end`'s month. (On the 1st 
 
 ## 2. Get yesterday's data file as the base
 
-Read the artifact (`Artifact` action `read`, url above). It saves the page HTML to a file; run
+Use `data/<YYYY-MM>.json` in this folder (saved by the previous run) as `$SCRATCH/base.json`. If it is missing, read the artifact with `mcp__claude-artifacts__read_artifact` (slug above, all parts), save the HTML to a file and run
 `python3 extract_data.py <that file> > $SCRATCH/base.json`.
 That gives the previous run's data: campaign labels, colours, budget notes, markers and notes to build on.
 If the base's month differs from `start`'s month, this is a new month: keep `subtitle`, `group_labels` and each campaign's `name`/`label`/`full`/`color`/`group`; reset `markers` to only events inside the new period; write fresh notes. `data/2026-12.json` in this folder is a known-good example of the format.
 
 ## 3. Pull from Meta
 
-Load the tools with ToolSearch (`select:mcp__Meta_Ads_Connector__ads_get_ad_entities,mcp__Meta_Ads_Connector__ads_account_get_activity_logs`). If they are missing or return an auth error, stop and report "Meta connector needs reconnecting" (do not publish anything).
+Load the tools with ToolSearch (`select:mcp__Meta_Ads_Connector__ads_get_ad_entities,mcp__Meta_Ads_Connector__ads_account_get_activity_logs`). If a call fails with "Tool definitions have changed", reload with ToolSearch and retry once without `tool_version_hash`. If they are missing or return an auth error, stop and report "Meta connector needs reconnecting" (do not publish anything).
 Every call needs: `ad_account_id` "17405747", `advertiser_job` "report_measure_or_look_up", `advertiser_request` "Daily refresh of the Absolute Escapes month-to-date Meta Ads dashboard", `client_conversation_id` (any fixed 20-char string for the run), `client_model` (your model id), `include_additional_context` false, `time_range` {"since": start, "until": end}. Follow `next_cursor` until it's gone. Filters and sorts are sometimes ignored at ad level, so filter rows yourself.
 
 | Pull | level | time_increment | fields |
@@ -68,7 +68,7 @@ Hard rules (this publishes without anyone checking first):
 ## 6. Check, publish, report
 
 1. `NODE_PATH=$(npm root -g) node render_check.js $SCRATCH/out/dashboard.html $SCRATCH/shot.png`: must print scrollWidth 1280, chart ok, no JS errors, mobile scrollWidth 390. Look at the screenshot (crop with PIL) before publishing.
-2. Publish the artifact: `Artifact` publish, `file_path` $SCRATCH/out/dashboard.html, `url` https://claude.ai/artifact/RP8cipGYZeWQiwahp9bGbu, label "Data to <end>". (If refused as a conflict, rebuild on the version it hands back and publish again.)
+2. Update the artifact with the claude-artifacts tools: `get_artifact` (slug above) for `version` and `read`; `list_files`; then `publish_files` with `slug`, `base_version` = that version, `files` [{"as":"index.html","path":"$SCRATCH/out/index.html"}], label "Data to <end>", and `shared_live` = the `read` value if it is users, org or public. (Call `guide` topic pages once per session before the first publish. If refused as a conflict, use the version it hands back and publish again.) Tell Andy the artifact was "updated", not "published".
 3. Netlify: `bash deploy_netlify.sh $SCRATCH/out/index.html`. A 401/403 means the Netlify secret isn't on this environment: say so.
 4. Reply with a 4–6 line summary: period, spend, registrations, cost per registration, yesterday's registrations and cost, any changes found in the activity log, and both links. Note anything that failed.
 
